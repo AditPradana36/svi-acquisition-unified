@@ -1,6 +1,6 @@
 # SVI Acquisition Toolkit (unified)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-GITHUB-USERNAME/svi-acquisition-unified/blob/main/notebooks/SVI_Acquisition_Unified.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AditPradana36/svi-acquisition-unified/blob/main/SVI_Acquisition_Unified.ipynb)
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 
 One Google Colab notebook to acquire **Google Street View** metadata and imagery three ways — by **pano ID**, by **lat/lon points**, or for a whole **area** (bounding box, shapefile, GeoPackage, GeoJSON) — into **one standardized metadata schema**.
