@@ -1,0 +1,15 @@
+# Only needed to run the notebook OUTSIDE Google Colab (Colab already has most of these;
+# the notebook's first cell pip-installs whatever is missing).
+streetlevel>=0.13
+aiohttp
+nest_asyncio
+pillow
+numpy
+pandas
+geopandas
+shapely>=2.0
+pyogrio
+folium
+tqdm
+ipywidgets
+jupyterlab
