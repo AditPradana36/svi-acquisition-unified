@@ -1,9 +1,9 @@
 # SVI Acquisition Toolkit (unified)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AditPradana36/svi-acquisition-unified/blob/main/SVI_Acquisition_Unified_v3.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AditPradana36/svi-acquisition-unified/blob/main/SVI_Acquisition_Unified_v4.ipynb)
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 
-One Google Colab notebook (`SVI_Acquisition_Unified_v3.ipynb`) to acquire **Google Street View** metadata and imagery three ways — by **pano ID**, by **lat/lon points**, or for a whole **area** (bounding box, shapefile, GeoPackage, GeoJSON) — into **one standardized metadata schema**, including **historical captures** and **year-range filtering**.
+One Google Colab notebook (`SVI_Acquisition_Unified_v4.ipynb`) to acquire **Google Street View** metadata and imagery three ways — by **pano ID**, by **lat/lon points**, or for a whole **area** (bounding box, shapefile, GeoPackage, GeoJSON) — into **one standardized metadata schema**, including **historical captures**, **year-range filtering**, and **selectable metadata fields**.
 
 Built on [`streetlevel`](https://github.com/sk-zk/streetlevel) by sk-zk. This repository merges two earlier notebooks, `GSV_Acquisition_Unified` and `SVI_downloader_streetlevel`, into a single tool (see [what changed](GUIDE.md#9-what-changed-vs-the-two-source-notebooks)).
 
@@ -14,7 +14,7 @@ Built on [`streetlevel`](https://github.com/sk-zk/streetlevel) by sk-zk. This re
 | | |
 |---|---|
 | **Three modes** | `id` · `latlon` (nearest pano + `distance_m`) · `area` (every pano in a polygon, dated) |
-| **One schema** | Same `metadata.csv` columns whichever mode you use ([schema](GUIDE.md#5-the-metadata-schema)) |
+| **One schema** | Same `metadata.csv` columns whichever mode you use ([schema](GUIDE.md#5-the-metadata-schema)); optional fields (`heading_deg`, `pitch_deg`, `roll_deg`, `elevation_m`, `n_historical`) can be toggled in step **1.5** and are documented in `metadata_fields.csv` |
 | **Historical captures** | `INCLUDE_HISTORY` (step **2.4**) fetches every earlier capture at each position (`is_historical`, `parent_panoid`, `n_historical`) with its own date, source, uploader & copyright; image download is opt-in (`DOWNLOAD_HISTORICAL_IMAGES`) |
 | **Year-range filtering** | `IMAGE_YEAR_MIN` / `IMAGE_YEAR_MAX` trim `metadata.csv` and image downloads after metadata fetch (`metadata_all.csv` keeps the full table; `out_of_range/` parks excluded files without deleting) |
 | **Metadata-only toggle** | Survey coverage and capture dates with zero image bytes; add images later |
@@ -27,9 +27,9 @@ Built on [`streetlevel`](https://github.com/sk-zk/streetlevel) by sk-zk. This re
 
 ## Quick start (Google Colab)
 
-1. Click **Open in Colab** above, or upload [`SVI_Acquisition_Unified_v3.ipynb`](SVI_Acquisition_Unified_v3.ipynb) straight to Colab.
+1. Click **Open in Colab** above, or upload [`SVI_Acquisition_Unified_v4.ipynb`](SVI_Acquisition_Unified_v4.ipynb) straight to Colab.
 2. **Runtime ▸ Run all.** The defaults run a 3-point demo (Monas, Bundaran HI, Kebun Raya Bogor) and write to `MyDrive/SVI_downloads/demo_run/`. Approve the Google Drive prompt, or untick `MOUNT_DRIVE` in step **0.3** to use temporary Colab storage.
-3. For your own data, edit the form cells **1.1 → 1.4**, give the run a new `RUN_NAME` in **0.3**, and run again.
+3. For your own data, edit the form cells **1.1 → 1.5**, give the run a new `RUN_NAME` in **0.3**, and run again.
 
 Stuck? See [Troubleshooting](GUIDE.md#8-troubleshooting).
 
@@ -48,6 +48,7 @@ Stuck? See [Troubleshooting](GUIDE.md#8-troubleshooting).
 ```
 <OUTPUT_ROOT>/<RUN_NAME>/
 ├── metadata.csv                     standardized schema, every mode (trimmed to year range if set)
+├── metadata_fields.csv              (step 4.1) data dictionary: every field, meaning, saved status & row counts
 ├── metadata_all.csv                 (step 4.1) untrimmed table — only when a year limit is set
 ├── out_of_range/                    (step 4.1) files of captures outside the year limit, parked not deleted
 ├── metadata_qc.csv                  (step 5.1) adds qc_status
@@ -68,7 +69,7 @@ git clone https://github.com/AditPradana36/svi-acquisition-unified.git
 cd svi-acquisition-unified
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-jupyter lab SVI_Acquisition_Unified_v3.ipynb
+jupyter lab SVI_Acquisition_Unified_v4.ipynb
 ```
 
 Outside Colab, set `MOUNT_DRIVE` off in step 0.3; results go to `./svi_output/`. Use `csv_path` instead of `upload` for lat/lon input. The `!pip` line in cell 0.1 works in Jupyter; skip it if you installed from `requirements.txt`.
@@ -76,7 +77,7 @@ Outside Colab, set `MOUNT_DRIVE` off in step 0.3; results go to `./svi_output/`.
 ## Repository layout
 
 ```
-SVI_Acquisition_Unified_v3.ipynb   the current v3 notebook (historical captures + year-range filtering)
+SVI_Acquisition_Unified_v4.ipynb   the current v4 notebook (historical captures, year-range filtering, selectable fields)
 GUIDE.md                           full user guide (modes, parameters, schema, troubleshooting)
 points_example.csv                 sample id,lat,lon input
 ACKNOWLEDGMENTS.md                 credits, data & software attributions, suggested wording
